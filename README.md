@@ -2,28 +2,37 @@
 
 # Nova Input with Type Package
 
-Do you ever just wish you can set an input type for the Nova Field you are creating? You need a field with the time type but there is no package available for this. Wait no more! This extremely simple package lets you set you input yourself.
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/marshmallow/nova-input-with-type.svg?style=flat-square)](https://packagist.org/packages/marshmallow/nova-input-with-type)
+[![Total Downloads](https://img.shields.io/packagist/dt/marshmallow/nova-input-with-type.svg?style=flat-square)](https://packagist.org/packages/marshmallow/nova-input-with-type)
+[![Issues](https://img.shields.io/github/issues/marshmallow-packages/nova-input-with-type?style=flat-square)](https://github.com/marshmallow-packages/nova-input-with-type/issues)
+[![License](https://img.shields.io/packagist/l/marshmallow/nova-input-with-type?style=flat-square)](https://github.com/marshmallow-packages/nova-input-with-type)
+
+Do you ever just wish you can set an input type for the Nova Field you are creating? You need a field with the time type but there is no package available for this. Wait no more! This extremely simple package lets you set your input type yourself.
+
 <strong>
 🚨 Please make sure your browser supports the field types you are using!
 </strong>
+
 <img src="resources/readme/preview.png">
 
-[![Version](https://img.shields.io/packagist/v/marshmallow/nova-input-with-type)](https://github.com/marshmallow-packages/nova-input-with-type)
-[![Issues](https://img.shields.io/github/issues/marshmallow-packages/nova-input-with-type)](https://github.com/marshmallow-packages/nova-input-with-type)
-[![Code Coverage](https://img.shields.io/badge/coverage-100%25-success)](https://github.com/marshmallow-packages/nova-input-with-type)
-[![Licence](https://img.shields.io/github/license/marshmallow-packages/nova-input-with-type)](https://github.com/marshmallow-packages/nova-input-with-type)
+## Requirements
+
+- PHP `^7.3` or `^8.0`
+- Laravel Nova
 
 ## Installation
 
-You can install the package via composer:
+You can install the package via Composer:
 
 ```bash
 composer require marshmallow/nova-input-with-type
 ```
 
+The field is registered automatically through Laravel's package discovery (`Marshmallow\InputWithType\FieldServiceProvider`); no further setup is required.
+
 ## Usage
 
-You can just call the type method on your new field and nothing extra is needed:
+You can just call the `type` method on your new field and nothing extra is needed:
 
 ```php
 use Marshmallow\InputWithType\InputWithType;
@@ -33,7 +42,7 @@ InputWithType::make('Started working at')->type('time'),
 
 ### Methods
 
-We’ve also created some alias methods for you if you don’t want to use the `type` method. Here are some examples:
+We've also created some alias methods for you if you don't want to use the `type` method. Here are some examples:
 
 ### text()
 
@@ -87,7 +96,7 @@ InputWithType::make('My field')->password(),
 
 ```php
 InputWithType::make('My field')
-		->range()
+    ->range()
     ->min(0)
     ->max(10)
     ->step(2),
@@ -115,17 +124,17 @@ InputWithType::make('My field')->url(),
 
 ```php
 InputWithType::make('My field')
-	->week()
-	->min('2018-W18')
-	->max('2018-W26'),
+    ->week()
+    ->min('2018-W18')
+    ->max('2018-W26'),
 ```
 
 ### month()
 
 ```php
 InputWithType::make('My field')
-	->month()
-	->min('2018-03'),
+    ->month()
+    ->min('2018-03'),
 ```
 
 ### search()
@@ -134,15 +143,7 @@ InputWithType::make('My field')
 InputWithType::make('My field')->search(),
 ```
 
-## Changelog
-
-Please see [CHANGELOG](CHANGELOG.md) for more information what has changed recently.
-
-## Testing
-
-```bash
-composer test
-```
+The `min()`, `max()` and `step()` helpers are passed straight through to the rendered input element, so they apply to any type that supports them (such as `number`, `range`, `date`, `week` and `month`).
 
 ## Security
 
@@ -151,8 +152,8 @@ If you discover any security related issues, please email stef@marshmallow.dev i
 ## Credits
 
 -   [Stef van Esch](https://github.com/stefvanesch)
--   [All Contributors](../../contributors)
+-   [All Contributors](https://github.com/marshmallow-packages/nova-input-with-type/contributors)
 
 ## License
 
-The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
+The MIT License (MIT).
